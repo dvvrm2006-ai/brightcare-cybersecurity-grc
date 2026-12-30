@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BrightCare Dental Studio | Cybersecurity Policy, IRP, BCP & DRP</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            navy: '#0f172a',
+            tealbrand: '#0d9488',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom scrollbar & print styling */
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    .nav-active {
+      background-color: #f0fdfa;
+      color: #0d9488;
+      border-right: 3px solid #0d9488;
+      font-weight: 600;
+    }
+    @media print {
+      body * { visibility: hidden; }
+      #printable-checklist, #printable-checklist * { visibility: visible; }
+      #printable-checklist {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+  <!-- Top Reading Progress Bar -->
+  <div class="fixed top-0 left-0 right-0 h-1 bg-slate-200 z-50">
+    <div id="progress-bar" class="h-full bg-teal-600 transition-all duration-150" style="width: 0%;"></div>
+  </div>
+
+  <!-- Mobile Header -->
+  <header class="lg:hidden sticky top-1 z-40 bg-white/95 backdrop-blur border-b border-slate-200 px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-2.5">
+      <div class="w-8 h-8 rounded-lg bg-slate-900 text-teal-400 flex items-center justify-center font-bold text-sm">BC</div>
+      <div>
+        <h1 class="text-sm font-bold text-slate-900 leading-tight">BrightCare Dental</h1>
+        <p class="text-[11px] text-slate-500">GRC Plan v1.0</p>
+      </div>
+    </div>
+    <button id="mobile-menu-btn" aria-label="Toggle Menu" class="p-2 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-100">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+    </button>
+  </header>
+
+  <!-- Mobile Drawer Overlay -->
+  <div id="mobile-overlay" class="fixed inset-0 bg-slate-900/50 z-40 hidden lg:hidden"></div>
+
+  <div class="flex min-h-screen">
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 lg:z-30 h-screen w-72 bg-white border-r border-slate-200 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200">
+      <div class="p-5 border-b border-slate-100">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-slate-900 text-teal-400 flex items-center justify-center font-extrabold text-base shadow-sm">
+              BC
+            </div>
+            <div>
+              <h2 class="text-sm font-bold text-slate-900">BrightCare Dental</h2>
+              <p class="text-xs text-slate-500">Cybersecurity GRC Portal</p>
+            </div>
+          </div>
+          <button id="close-menu-btn" class="lg:hidden p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Global Quick Search -->
+        <div class="mt-4 relative">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+          </svg>
+          <input id="global-search" type="text" placeholder="Search assets, risks, policies..."
+            class="w-full pl-9 pr-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500 focus:bg-white transition" />
+        </div>
+      </div>
+
+      <!-- Nav Links -->
+      <nav class="flex-1 overflow-y-auto py-3 px-2 space-y-0.5 text-sm">
+        <a href="#executive-summary" class="nav-link nav-active flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 transition">
+          <span class="w-5 text-xs font-bold text-slate-400">01</span> Executive Summary
+        </a>
+        <a href="#organization-scope" class="nav-link flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 transition">
+          <span class="w-5 text-xs font-bold text-slate-400">02</span> Profile, Assets & Risks
+        </a>
+        <a href="#policy-suite" class="nav-link flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 transition">
+          <span class="w-5 text-xs font-bold text-slate-400">03</span> Cybersecurity Policies
+        </a>
+        <a href="#detection-monitoring" class="nav-link flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 transition">
+          <span class="w-5 text-xs font-bold text-slate-400">04</span> Detection & Monitoring
+        </a>
+        <a href="#incident-response" class="nav-link flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 transition">
+          <span class="w-5 text-xs font-bold text-slate-400">05</span> Incident Response (IRP)
+        </a>
+        <a href="#business-continuity" class="nav-link flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 transition">
+          <span class="w-5 text-xs font-bold text-slate-400">06</span> Business Continuity (BCP)
+        </a>
+        <a href="#disaster-recovery" class="nav-link flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 transition">
+          <span class="w-5 text-xs font-bold text-slate-400">07</span> Disaster Recovery (DRP)
+        </a>
+        <a href="#tabletop-exercise" class="nav-link flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 transition">
+          <span class="w-5 text-xs font-bold text-slate-400">08</span> Tabletop Exercise
+        </a>
+        <a href="#references-appendix" class="nav-link flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 transition">
+          <span class="w-5 text-xs font-bold text-slate-400">09</span> References & Appendix
+        </a>
+      </nav>
+
+      <!-- Document Metadata Footer -->
+      <div class="p-4 border-t border-slate-100 bg-slate-50 text-[11px] text-slate-500 space-y-1">
+        <div class="flex justify-between"><span>Version</span><span class="font-semibold text-slate-700">1.0 (Confidential)</span></div>
+        <div class="flex justify-between"><span>Date</span><span class="font-semibold text-slate-700">23 December 2026</span></div>
+        <div class="flex justify-between"><span>Approver</span><span class="font-semibold text-slate-700">Dr. Anita Rao</span></div>
+        <div class="flex justify-between"><span>Next Review</span><span class="font-semibold text-slate-700">December 2027</span></div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 px-4 sm:px-8 lg:px-12 py-8 max-w-6xl mx-auto space-y-14">
+
+      <!-- SECTION 1: EXECUTIVE SUMMARY -->
+      <section id="executive-summary" class="scroll-mt-20">
+        <div class="bg-slate-900 text-white rounded-2xl p-6 sm:p-8 shadow-sm relative overflow-hidden">
+          <div class="absolute right-0 top-0 w-64 h-64 bg-teal-500/10 rounded-full blur-3xl -mr-16 -mt-16"></div>
+          <div class="relative">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-teal-500/20 text-teal-300 border border-teal-400/30">
+              NIST CSF 2.0 • SP 1300 • CISA Aligned
+            </span>
+            <h1 class="mt-4 text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+              Cybersecurity Policy, Incident Response, Business Continuity &amp; Disaster Recovery Plan
+            </h1>
+            <p class="mt-2 text-slate-300 text-sm sm:text-base max-w-3xl">
+              Internship Project Report for <strong class="text-white">BrightCare Dental Studio</strong> — Outpatient Dental &amp; Healthcare Clinic (25 personnel). Document Owner: <strong class="text-white">Marcus Bell</strong>, Office Manager. Approver: <strong class="text-white">Dr. Anita Rao</strong>, Owner &amp; Lead Dentist.
+            </p>
+            <div class="mt-6 flex flex-wrap gap-3 text-xs">
+              <span class="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-200">Status: <strong class="text-teal-300">Version 1.0, submitted for approval</strong></span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-200">Classification: <strong class="text-amber-300">Confidential</strong></span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-200">Prepared by: <strong class="text-white">Cybersecurity GRC Intern</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPI Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 mt-6">
+          <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+            <p class="text-xs font-medium text-slate-500">Personnel</p>
+            <p class="text-2xl font-extrabold text-slate-900 mt-1">25</p>
+            <p class="text-[11px] text-teal-600 font-medium mt-0.5">Incl. outsourced IT</p>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+            <p class="text-xs font-medium text-slate-500">Tracked Assets</p>
+            <p class="text-2xl font-extrabold text-slate-900 mt-1">13</p>
+            <p class="text-[11px] text-slate-500 mt-0.5">A01 – A13 inventoried</p>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+            <p class="text-xs font-medium text-slate-500">Key Risks</p>
+            <p class="text-2xl font-extrabold text-slate-900 mt-1">11</p>
+            <p class="text-[11px] text-rose-600 font-medium mt-0.5">2 Critical, 3 High</p>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+            <p class="text-xs font-medium text-slate-500">Core Policies</p>
+            <p class="text-2xl font-extrabold text-slate-900 mt-1">4</p>
+            <p class="text-[11px] text-slate-500 mt-0.5">Govern &amp; Protect</p>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm col-span-2 sm:col-span-1">
+            <p class="text-xs font-medium text-slate-500">IR Playbooks</p>
+            <p class="text-2xl font-extrabold text-slate-900 mt-1">2</p>
+            <p class="text-[11px] text-slate-500 mt-0.5">Ransomware &amp; Phishing</p>
+          </div>
+        </div>
+
+        <!-- Executive Summary Narrative & 90-Day Checklist -->
+        <div class="grid lg:grid-cols-5 gap-6 mt-6">
+          <div class="lg:col-span-3 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4 text-sm text-slate-600 leading-relaxed">
+            <h2 class="text-lg font-bold text-slate-900">Executive Summary</h2>
+            <p>
+              BrightCare Dental Studio depends on technology for nearly every patient interaction: booking, charting, X-ray imaging, insurance claims, payments, and payroll. A ransomware infection, stolen laptop, or long vendor outage could delay treatment, expose patient health information, interrupt cash flow, and damage patient trust.
+            </p>
+            <p>
+              <strong class="text-slate-900">Purpose &amp; Scope:</strong> This report provides one practical program covering all 25 personnel (including the outsourced IT administrator) and all clinic data, devices, cloud services, networks, and vendors—on site, at home, and on approved personal devices used for work.
+            </p>
+            <p>
+              <strong class="text-slate-900">Framework Alignment:</strong> Follows the six functions of <strong class="text-slate-800">NIST CSF 2.0</strong> (Govern, Identify, Protect, Detect, Respond, Recover), scaled using <strong class="text-slate-800">NIST SP 1300</strong>, CISA ransomware guidance, and the <strong class="text-slate-800">3-2-1 backup rule</strong>.
+            </p>
+            <p>
+              <strong class="text-slate-900">Main Findings:</strong> Phishing and ransomware are the highest risks, followed by weak passwords and unpatched software. Cloud services reduce server maintenance, but the clinic remains responsible for accounts, devices, access decisions, and independent backups.
+            </p>
+          </div>
+
+          <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-base font-bold text-slate-900">90-Day Priority Actions</h3>
+              <span id="priority-progress" class="text-xs font-semibold text-teal-700 bg-teal-50 px-2.5 py-1 rounded-full">0 / 5 done</span>
+            </div>
+            <div class="space-y-2.5 text-sm">
+              <label class="flex items-start gap-2.5 p-2.5 rounded-lg border border-slate-100 hover:bg-slate-50 cursor-pointer">
+                <input type="checkbox" class="priority-cb mt-0.5 rounded text-teal-600 focus:ring-teal-500" />
+                <span class="text-slate-700">Enforce MFA on every EHR, email, payment, and administrator account.</span>
+              </label>
+              <label class="flex items-start gap-2.5 p-2.5 rounded-lg border border-slate-100 hover:bg-slate-50 cursor-pointer">
+                <input type="checkbox" class="priority-cb mt-0.5 rounded text-teal-600 focus:ring-teal-500" />
+                <span class="text-slate-700">Set up independent, immutable backups of Google Workspace &amp; EHR exports, then prove restores.</span>
+              </label>
+              <label class="flex items-start gap-2.5 p-2.5 rounded-lg border border-slate-100 hover:bg-slate-50 cursor-pointer">
+                <input type="checkbox" class="priority-cb mt-0.5 rounded text-teal-600 focus:ring-teal-500" />
+                <span class="text-slate-700">Encrypt all laptops, deploy EDR, and automate patching.</span>
+              </label>
+              <label class="flex items-start gap-2.5 p-2.5 rounded-lg border border-slate-100 hover:bg-slate-50 cursor-pointer">
+                <input type="checkbox" class="priority-cb mt-0.5 rounded text-teal-600 focus:ring-teal-500" />
+                <span class="text-slate-700">Train all staff on phishing and incident reporting.</span>
+              </label>
+              <label class="flex items-start gap-2.5 p-2.5 rounded-lg border border-slate-100 hover:bg-slate-50 cursor-pointer">
+                <input type="checkbox" class="priority-cb mt-0.5 rounded text-teal-600 focus:ring-teal-500" />
+                <span class="text-slate-700">Print downtime kits &amp; contact lists, and run a tabletop exercise.</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: ORGANIZATION PROFILE, ASSETS & RISK REGISTER -->
+      <section id="organization-scope" class="scroll-mt-20 space-y-8">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-teal-600">NIST CSF 2.0 • Identify</span>
+          <h2 class="text-2xl font-bold text-slate-900 mt-1">2. Organization Profile, Assets &amp; Risk Register</h2>
+          <p class="text-sm text-slate-600 mt-1">Cloud-first clinic with no on-site server: cloud EHR, Google Workspace, 15 Windows laptops, 2 front-desk tablets, segmented staff/guest Wi-Fi, cloud payment terminal, and automated backups.</p>
+        </div>
+
+        <!-- Roles & Responsibilities -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+            <h3 class="font-bold text-slate-900">2.2 Roles &amp; Responsibilities (25 Total Personnel)</h3>
+            <span class="text-xs text-slate-500">Deputies: Dr. Samuel Ortiz &amp; Jenna Cole</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-slate-50 text-slate-600 text-xs uppercase tracking-wider border-b border-slate-200">
+                <tr>
+                  <th class="px-6 py-3 font-semibold">Role</th>
+                  <th class="px-4 py-3 font-semibold text-center">Count</th>
+                  <th class="px-6 py-3 font-semibold">Security &amp; Continuity Responsibilities</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-slate-700">
+                <tr><td class="px-6 py-3 font-medium">Owner &amp; Lead Dentist (Dr. Anita Rao)</td><td class="px-4 py-3 text-center">1</td><td class="px-6 py-3">Accepts risk, approves policy/spending, final business &amp; notification decisions</td></tr>
+                <tr><td class="px-6 py-3 font-medium">Office Manager (Marcus Bell)</td><td class="px-4 py-3 text-center">1</td><td class="px-6 py-3">Security Coordinator &amp; Incident Commander; plans, training, vendor &amp; access records</td></tr>
+                <tr><td class="px-6 py-3 font-medium">Dentists</td><td class="px-4 py-3 text-center">4</td><td class="px-6 py-3">Protect patient records, clinical decisions during downtime, report incidents</td></tr>
+                <tr><td class="px-6 py-3 font-medium">Hygienists</td><td class="px-4 py-3 text-center">6</td><td class="px-6 py-3">Lock screens, use downtime forms, report incidents</td></tr>
+                <tr><td class="px-6 py-3 font-medium">Dental Assistants</td><td class="px-4 py-3 text-center">4</td><td class="px-6 py-3">Protect imaging equipment &amp; paper records, report incidents</td></tr>
+                <tr><td class="px-6 py-3 font-medium">Front-Desk &amp; Billing Staff</td><td class="px-4 py-3 text-center">4</td><td class="px-6 py-3">Verify identities &amp; payment requests, manual scheduling, check payment terminal</td></tr>
+                <tr><td class="px-6 py-3 font-medium">Part-Time Outsourced IT Admin (Priya Nair)</td><td class="px-4 py-3 text-center">1</td><td class="px-6 py-3">Technical lead: accounts, patching, EDR, backups, containment &amp; recovery</td></tr>
+                <tr><td class="px-6 py-3 font-medium">Support Staff</td><td class="px-4 py-3 text-center">4</td><td class="px-6 py-3">Follow policies, challenge unknown visitors, support downtime operations</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Data Classification -->
+        <div>
+          <h3 class="font-bold text-slate-900 mb-3">2.3 Data Sensitivity Classification</h3>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Public</span>
+              <p class="text-xs text-slate-500 mt-2">Approved for anyone. Website, clinic hours, service list.</p>
+              <p class="text-xs font-medium text-slate-700 mt-2 pt-2 border-t border-slate-100">Rule: Manager approves before publishing.</p>
+            </div>
+            <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-100 text-sky-800">Internal</span>
+              <p class="text-xs text-slate-500 mt-2">Routine business use. Staff rota, procedures, meeting notes.</p>
+              <p class="text-xs font-medium text-slate-700 mt-2 pt-2 border-t border-slate-100">Rule: Staff only; company accounts only.</p>
+            </div>
+            <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">Confidential</span>
+              <p class="text-xs text-slate-500 mt-2">Harmful if exposed. Payroll, HR, contracts, finances, security plans.</p>
+              <p class="text-xs font-medium text-slate-700 mt-2 pt-2 border-t border-slate-100">Rule: Need-to-know, MFA, encrypted sharing.</p>
+            </div>
+            <div class="bg-white rounded-xl border border-rose-200 p-4 shadow-sm">
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800">Restricted / PHI</span>
+              <p class="text-xs text-slate-500 mt-2">EHR charts, X-rays, insurance, billing &amp; payment card data.</p>
+              <p class="text-xs font-medium text-slate-700 mt-2 pt-2 border-t border-slate-100">Rule: RBAC, MFA, encryption, logged access; never store card data.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Asset Inventory (Filterable) -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="px-6 py-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <h3 class="font-bold text-slate-900">2.4 Asset Inventory (A01 – A13)</h3>
+            <div class="flex flex-wrap gap-1.5" id="asset-filters">
+              <button data-filter="all" class="asset-btn px-3 py-1 rounded-full text-xs font-semibold bg-slate-900 text-white">All</button>
+              <button data-filter="Critical" class="asset-btn px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200">Critical</button>
+              <button data-filter="High" class="asset-btn px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200">High</button>
+              <button data-filter="Medium" class="asset-btn px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200">Medium</button>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs sm:text-sm" id="asset-table">
+              <thead class="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+                <tr>
+                  <th class="px-4 py-3">ID</th>
+                  <th class="px-4 py-3">Asset</th>
+                  <th class="px-4 py-3">Type</th>
+                  <th class="px-4 py-3">Owner</th>
+                  <th class="px-4 py-3">Location</th>
+                  <th class="px-4 py-3">Data Handled</th>
+                  <th class="px-4 py-3">Criticality</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-slate-700">
+                <tr data-level="Critical" class="searchable-row"><td class="px-4 py-2.5 font-mono font-semibold">A01</td><td class="px-4 py-2.5 font-medium">Cloud EHR &amp; appointment system</td><td class="px-4 py-2.5">SaaS app</td><td class="px-4 py-2.5">Office Manager</td><td class="px-4 py-2.5">Vendor cloud</td><td class="px-4 py-2.5">PHI, schedules, billing</td><td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-rose-100 text-rose-700">Critical</span></td></tr>
+                <tr data-level="High" class="searchable-row"><td class="px-4 py-2.5 font-mono font-semibold">A02</td><td class="px-4 py-2.5 font-medium">Google Workspace (email, Drive)</td><td class="px-4 py-2.5">SaaS platform</td><td class="px-4 py-2.5">IT Admin</td><td class="px-4 py-2.5">Google cloud</td><td class="px-4 py-2.5">Email, files, HR, some PHI</td><td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800">High</span></td></tr>
+                <tr data-level="Critical" class="searchable-row"><td class="px-4 py-2.5 font-mono font-semibold">A03</td><td class="px-4 py-2.5 font-medium">Digital X-ray sensors &amp; imaging</td><td class="px-4 py-2.5">Medical imaging</td><td class="px-4 py-2.5">Lead Dentist</td><td class="px-4 py-2.5">Operatories / cloud</td><td class="px-4 py-2.5">X-ray images (PHI)</td><td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-rose-100 text-rose-700">Critical</span></td></tr>
+                <tr data-level="High" class="searchable-row"><td class="px-4 py-2.5 font-mono font-semibold">A04</td><td class="px-4 py-2.5 font-medium">Front-desk laptops LT-01 to LT-03</td><td class="px-4 py-2.5">3 Windows laptops</td><td class="px-4 py-2.5">Front-Desk Lead</td><td class="px-4 py-2.5">Reception</td><td class="px-4 py-2.5">PHI, billing</td><td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800">High</span></td></tr>
+                <tr data-level="Critical" class="searchable-row"><td class="px-4 py-2.5 font-mono font-semibold">A05</td><td class="px-4 py-2.5 font-medium">Clinical laptops LT-04 to LT-12</td><td class="px-4 py-2.5">9 Windows laptops</td><td class="px-4 py-2.5">Lead Dentist</td><td class="px-4 py-2.5">Operatories</td><td class="px-4 py-2.5">PHI, X-rays</td><td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-rose-100 text-rose-700">Critical</span></td></tr>
+                <tr data-level="High" class="searchable-row"><td class="px-4 py-2.5 font-mono font-semibold">A06</td><td class="px-4 py-2.5 font-medium">Mgmt &amp; billing laptops LT-13 to LT-15</td><td class="px-4 py-2.5">3 Windows laptops</td><td class="px-4 py-2.5">Office Manager</td><td class="px-4 py-2.5">Back office</td><td class="px-4 py-2.5">Payroll, HR, billing</td><td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800">High</span></td></tr>
+                <tr data-level="Medium" class="searchable-row"><td class="px-4 py-2.5 font-mono font-semibold">A07</td><td class="px-4 py-2.5 font-medium">Front-desk tablets TB-01 &amp; TB-02</td><td class="px-4 py-2.5">2 tablets</td><td class="px-4 py-2.5">Front-Desk Lead</td><td class="px-4 py-2.5">Reception</td><td class="px-4 py-2.5">Check-in forms, PHI</td><td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-sky-100 text-sky-800">Medium</span></td></tr>
+                <tr data-level="Critical" class="searchable-row"><td class="px-4 py-2.5 font-mono font-semibold">A08</td><td class="px-4 py-2.5 font-medium">Router, firewall &amp; Wi-Fi APs</td><td class="px-4 py-2.5">Network hardware</td><td class="px-4 py-2.5">IT Admin</td><td class="px-4 py-2.5">Locked cabinet</td><td class="px-4 py-2.5">All clinic/guest traffic</td><td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-rose-100 text-rose-700">Critical</span></td></tr>
+                <tr data-level="High" class="searchable-row"><td class="px-4 py-2.5 font-mono font-semibold">A09</td><td class="px-4 py-2.5 font-medium">Cloud payment terminal</td><td class="px-4 py-2.5">Payment device</td><td class="px-4 py-2.5">Office Manager</td><td class="px-4 py-2.5">Reception</td><td class="px-4 py-2.5">Card transactions</td><td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800">High</span></td></tr>
+                <tr data-level="Critical" class="searchable-row"><td class="px-4 py-2.5 font-mono font-semibold">A10</td><td class="px-4 py-2.5 font-medium">Cloud-to-cloud backup service</td><td class="px-4 py-2.5">Backup SaaS</td><td class="px-4 py-2.5">IT Admin</td><td class="px-4 py-2.5">Separate cloud</td><td class="px-4 py-2.5">PHI &amp; business backups</td><td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-rose-100 text-rose-700">Critical</span></td></tr>
+                <tr data-level="High" class="searchable-row"><td class="px-4 py-2.5 font-mono font-semibold">A11</td><td class="px-4 py-2.5 font-medium">Encrypted external backup drives (2)</td><td class="px-4 py-2.5">Removable storage</td><td class="px-4 py-2.5">IT Admin</td><td class="px-4 py-2.5">Safe &amp; off-site</td><td class="px-4 py-2.5">Weekly data exports</td><td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800">High</span></td></tr>
+                <tr data-level="High" class="searchable-row"><td class="px-4 py-2.5 font-mono font-semibold">A12</td><td class="px-4 py-2.5 font-medium">Payroll &amp; HR service</td><td class="px-4 py-2.5">SaaS app</td><td class="px-4 py-2.5">Office Manager</td><td class="px-4 py-2.5">Vendor cloud</td><td class="px-4 py-2.5">Employee &amp; bank data</td><td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800">High</span></td></tr>
+                <tr data-level="High" class="searchable-row"><td class="px-4 py-2.5 font-mono font-semibold">A13</td><td class="px-4 py-2.5 font-medium">Internet &amp; business phone system</td><td class="px-4 py-2.5">Utility service</td><td class="px-4 py-2.5">Office Manager</td><td class="px-4 py-2.5">Clinic &amp; ISP</td><td class="px-4 py-2.5">Calls &amp; connectivity</td><td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800">High</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Risk Register (Interactive) -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="px-6 py-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="font-bold text-slate-900">2.5 Risk Register (R01 – R11)</h3>
+              <p class="text-xs text-slate-500">Score = Likelihood (1–5) × Impact (1–5). Inherent score vs. Target score after controls.</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5" id="risk-filters">
+              <button data-filter="all" class="risk-btn px-3 py-1 rounded-full text-xs font-semibold bg-slate-900 text-white">All</button>
+              <button data-filter="Critical" class="risk-btn px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200">Critical</button>
+              <button data-filter="High" class="risk-btn px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200">High</button>
+              <button data-filter="Medium" class="risk-btn px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200">Medium</button>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs sm:text-sm" id="risk-table">
+              <thead class="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+                <tr>
+                  <th class="px-4 py-3">ID</th>
+                  <th class="px-4 py-3">Threat / Vulnerability</th>
+                  <th class="px-4 py-3 text-center">Inherent</th>
+                  <th class="px-4 py-3">Mitigation Controls</th>
+                  <th class="px-4 py-3">Owner</th>
+                  <th class="px-4 py-3 text-center">Target</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-slate-700">
+                <tr data-level="Critical" class="searchable-row"><td class="px-4 py-3 font-mono font-semibold">R01</td><td class="px-4 py-3 font-medium">Phishing leads to stolen credentials</td><td class="px-4 py-3 text-center"><span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800">20 Critical</span></td><td class="px-4 py-3">MFA, email filtering, training, report button</td><td class="px-4 py-3">Office Manager</td><td class="px-4 py-3 text-center font-semibold text-teal-700">12 (3×4)</td></tr>
+                <tr data-level="Critical" class="searchable-row"><td class="px-4 py-3 font-mono font-semibold">R02</td><td class="px-4 py-3 font-medium">Ransomware encrypts devices or files</td><td class="px-4 py-3 text-center"><span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800">20 Critical</span></td><td class="px-4 py-3">EDR, patching, no local admin, immutable backups</td><td class="px-4 py-3">IT Admin</td><td class="px-4 py-3 text-center font-semibold text-teal-700">8 (2×4)</td></tr>
+                <tr data-level="High" class="searchable-row"><td class="px-4 py-3 font-mono font-semibold">R03</td><td class="px-4 py-3 font-medium">Weak or reused passwords</td><td class="px-4 py-3 text-center"><span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">16 High</span></td><td class="px-4 py-3">Password manager, 15+ char passphrases, MFA</td><td class="px-4 py-3">IT Admin</td><td class="px-4 py-3 text-center font-semibold text-teal-700">8 (2×4)</td></tr>
+                <tr data-level="High" class="searchable-row"><td class="px-4 py-3 font-mono font-semibold">R04</td><td class="px-4 py-3 font-medium">Unpatched software or devices</td><td class="px-4 py-3 text-center"><span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">16 High</span></td><td class="px-4 py-3">Automatic updates, monthly compliance check</td><td class="px-4 py-3">IT Admin</td><td class="px-4 py-3 text-center font-semibold text-teal-700">8 (2×4)</td></tr>
+                <tr data-level="High" class="searchable-row"><td class="px-4 py-3 font-mono font-semibold">R05</td><td class="px-4 py-3 font-medium">Backups fail or cannot be restored</td><td class="px-4 py-3 text-center"><span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">15 High</span></td><td class="px-4 py-3">Failure alerts, restore tests, offline copy</td><td class="px-4 py-3">IT Admin</td><td class="px-4 py-3 text-center font-semibold text-teal-700">10 (2×5)</td></tr>
+                <tr data-level="Medium" class="searchable-row"><td class="px-4 py-3 font-mono font-semibold">R06</td><td class="px-4 py-3 font-medium">Lost or stolen laptop</td><td class="px-4 py-3 text-center"><span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-100 text-sky-800">12 Medium</span></td><td class="px-4 py-3">BitLocker, screen lock, remote wipe, cable locks</td><td class="px-4 py-3">Office Manager</td><td class="px-4 py-3 text-center font-semibold text-emerald-700">6 (3×2)</td></tr>
+                <tr data-level="Medium" class="searchable-row"><td class="px-4 py-3 font-mono font-semibold">R07</td><td class="px-4 py-3 font-medium">EHR or vendor outage / breach</td><td class="px-4 py-3 text-center"><span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-100 text-sky-800">12 Medium</span></td><td class="px-4 py-3">Vendor review, contracts, exports, downtime kit</td><td class="px-4 py-3">Office Manager</td><td class="px-4 py-3 text-center font-semibold text-teal-700">9 (3×3)</td></tr>
+                <tr data-level="Medium" class="searchable-row"><td class="px-4 py-3 font-mono font-semibold">R08</td><td class="px-4 py-3 font-medium">Accidental deletion or alteration</td><td class="px-4 py-3 text-center"><span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-100 text-sky-800">12 Medium</span></td><td class="px-4 py-3">Least privilege, version history, backups</td><td class="px-4 py-3">Office Manager</td><td class="px-4 py-3 text-center font-semibold text-teal-700">8 (4×2)</td></tr>
+                <tr data-level="Medium" class="searchable-row"><td class="px-4 py-3 font-mono font-semibold">R09</td><td class="px-4 py-3 font-medium">Internet or power failure</td><td class="px-4 py-3 text-center"><span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-100 text-sky-800">12 Medium</span></td><td class="px-4 py-3">Mobile hotspot, UPS battery, offline schedule</td><td class="px-4 py-3">Office Manager</td><td class="px-4 py-3 text-center font-semibold text-teal-700">8 (4×2)</td></tr>
+                <tr data-level="Medium" class="searchable-row"><td class="px-4 py-3 font-mono font-semibold">R10</td><td class="px-4 py-3 font-medium">Insider misuse of patient records</td><td class="px-4 py-3 text-center"><span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-100 text-sky-800">10 Medium</span></td><td class="px-4 py-3">RBAC, audit log reviews, fast offboarding</td><td class="px-4 py-3">Lead Dentist</td><td class="px-4 py-3 text-center font-semibold text-emerald-700">5 (1×5)</td></tr>
+                <tr data-level="Medium" class="searchable-row"><td class="px-4 py-3 font-mono font-semibold">R11</td><td class="px-4 py-3 font-medium">Guest/insecure Wi-Fi reaches clinic</td><td class="px-4 py-3 text-center"><span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-100 text-sky-800">8 Medium</span></td><td class="px-4 py-3">Network isolation, WPA3/WPA2-AES, new defaults</td><td class="px-4 py-3">IT Admin</td><td class="px-4 py-3 text-center font-semibold text-emerald-700">4 (1×4)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: POLICY SUITE (Tabbed) -->
+      <section id="policy-suite" class="scroll-mt-20 space-y-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-teal-600">NIST CSF 2.0 • Govern &amp; Protect</span>
+          <h2 class="text-2xl font-bold text-slate-900 mt-1">3. Cybersecurity Policy Suite</h2>
+          <p class="text-sm text-slate-600 mt-1">Mandatory for all 25 personnel and relevant vendors. Written exceptions require compensating controls, expiry date, and Dr. Rao's approval.</p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="flex flex-wrap border-b border-slate-200 bg-slate-50" id="policy-tabs">
+            <button data-tab="p1" class="policy-tab px-5 py-3.5 text-xs sm:text-sm font-semibold text-teal-700 bg-white border-b-2 border-teal-600">Policy 1: Password &amp; MFA</button>
+            <button data-tab="p2" class="policy-tab px-5 py-3.5 text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900">Policy 2: Access &amp; BYOD</button>
+            <button data-tab="p3" class="policy-tab px-5 py-3.5 text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900">Policy 3: Backup &amp; Patching</button>
+            <button data-tab="p4" class="policy-tab px-5 py-3.5 text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900">Policy 4: Vendor &amp; Training</button>
+          </div>
+
+          <div class="p-6 text-sm text-slate-700">
+            <!-- Policy 1 -->
+            <div id="p1" class="policy-panel space-y-3">
+              <h3 class="text-lg font-bold text-slate-900">Policy 1: Acceptable Use, Password &amp; MFA</h3>
+              <p class="text-slate-600"><strong>Purpose:</strong> Prevent misuse of systems and unauthorized account access. <strong>Scope:</strong> All users, accounts, devices, and networks.</p>
+              <ul class="list-disc pl-5 space-y-1.5">
+                <li>Use clinic systems for authorized work only; no unapproved software, unknown USBs, or disabling security tools.</li>
+                <li>Never send patient data through personal email, personal cloud, consumer messaging apps, or unapproved AI tools.</li>
+                <li>Unique <strong>15+ character passphrase</strong> per work account stored in the approved password manager; no shared logins.</li>
+                <li><strong>MFA mandatory</strong> on EHR, email, backup, payroll, payment, and admin accounts (security keys/passkeys for admins).</li>
+                <li>Screens lock automatically after <strong>5 minutes</strong>; lock manually whenever stepping away.</li>
+              </ul>
+              <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-600"><strong>Consequences:</strong> Retraining for minor first mistakes, then written warning, access restriction, or termination. Honest, prompt reporting is never punished.</div>
+            </div>
+
+            <!-- Policy 2 -->
+            <div id="p2" class="policy-panel hidden space-y-3">
+              <h3 class="text-lg font-bold text-slate-900">Policy 2: Access Control, Offboarding &amp; BYOD</h3>
+              <p class="text-slate-600"><strong>Purpose:</strong> Least-privilege access only for as long as needed. <strong>Scope:</strong> All accounts, keys, clinic devices, and approved personal devices (BYOD).</p>
+              <ul class="list-disc pl-5 space-y-1.5">
+                <li>Role-based access: front desk (scheduling/billing), clinicians (clinical records), payroll (Owner &amp; Office Manager only).</li>
+                <li>Separate admin accounts from daily accounts; <strong>no local admin rights</strong> for regular staff.</li>
+                <li>Break-glass emergency admin account sealed in the safe with MFA and alerted on use.</li>
+                <li>Offboarding: disable accounts by end of last shift (planned) or before/during notification (involuntary); revoke sessions, recover hardware/keys, change shared codes.</li>
+                <li>BYOD allowed for work email only with screen lock, current updates, and remote wipe. Lost devices reported within <strong>1 hour</strong>.</li>
+              </ul>
+              <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-600"><strong>Consequences:</strong> Loss of BYOD/system access, disciplinary action up to termination, and legal referral for unauthorized chart viewing.</div>
+            </div>
+
+            <!-- Policy 3 -->
+            <div id="p3" class="policy-panel hidden space-y-3">
+              <h3 class="text-lg font-bold text-slate-900">Policy 3: Data Backup, Encryption &amp; Patch Management</h3>
+              <p class="text-slate-600"><strong>Purpose:</strong> Keep data recoverable and reduce exploitable weaknesses.</p>
+              <ul class="list-disc pl-5 space-y-1.5">
+                <li><strong>3-2-1 Backup Rule:</strong> 3 copies, 2 storage types, 1 off-site — (a) live data, (b) immutable third-party cloud copy, (c) weekly encrypted offline drive.</li>
+                <li>File sync and recycle bins do <em>not</em> count as backups. Restore tests run monthly; full recovery annually.</li>
+                <li>Windows 11 Pro laptops encrypted with <strong>BitLocker</strong>; recovery keys stored centrally away from the laptop.</li>
+                <li>Patching SLAs: <strong>Critical within 72 hours</strong>, High within 14 days, others within 30 days.</li>
+                <li>Retired devices and media securely wiped or destroyed with documented disposal records.</li>
+              </ul>
+              <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-600"><strong>Consequences:</strong> Non-compliant devices removed from staff Wi-Fi; deliberate disabling of backups, encryption, or updates leads to disciplinary action.</div>
+            </div>
+
+            <!-- Policy 4 -->
+            <div id="p4" class="policy-panel hidden space-y-3">
+              <h3 class="text-lg font-bold text-slate-900">Policy 4: Vendor Security &amp; Security Awareness Training</h3>
+              <p class="text-slate-600"><strong>Purpose:</strong> Manage supplier risk and build safe everyday staff habits.</p>
+              <ul class="list-disc pl-5 space-y-1.5">
+                <li>Maintain a vendor register; confirm MFA, encryption, logging, backups, and breach notice (target <strong>within 24 hours</strong>) before purchase.</li>
+                <li>Sign required data protection agreements (e.g., BAA where HIPAA applies). Vendor remote access is approved, time-limited, and logged.</li>
+                <li>New staff complete training <strong>before</strong> receiving PHI access. Annual refresher + short monthly security tip for everyone.</li>
+                <li>Quarterly phishing simulations used constructively for coaching. <strong>100% completion target.</strong></li>
+              </ul>
+              <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-600"><strong>Consequences:</strong> Overdue training may pause access; non-compliant vendors face corrective plans, suspension, or termination.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: DETECTION & MONITORING -->
+      <section id="detection-monitoring" class="scroll-mt-20 space-y-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-teal-600">NIST CSF 2.0 • Detect</span>
+          <h2 class="text-2xl font-bold text-slate-900 mt-1">4. Detection &amp; Monitoring</h2>
+        </div>
+
+        <div class="grid lg:grid-cols-3 gap-6">
+          <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="px-6 py-4 border-b border-slate-100"><h3 class="font-bold text-slate-900">4.1 Low-Cost Monitoring Measures</h3></div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs sm:text-sm">
+                <thead class="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+                  <tr><th class="px-4 py-3">Source</th><th class="px-4 py-3">What to Watch</th><th class="px-4 py-3">Frequency / Owner</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 text-slate-700">
+                  <tr><td class="px-4 py-2.5 font-medium">Google Workspace alerts</td><td class="px-4 py-2.5">Suspicious logins, mass downloads, forwarding rules</td><td class="px-4 py-2.5">Immediate / weekly (IT Admin)</td></tr>
+                  <tr><td class="px-4 py-2.5 font-medium">Endpoint EDR</td><td class="px-4 py-2.5">Malware, ransomware behavior, disabled protection</td><td class="px-4 py-2.5">Real-time (IT &amp; Office Mgr)</td></tr>
+                  <tr><td class="px-4 py-2.5 font-medium">EHR audit log</td><td class="px-4 py-2.5">After-hours access, bulk export, VIP/family charts</td><td class="px-4 py-2.5">Monthly (Office Mgr &amp; Lead Dentist)</td></tr>
+                  <tr><td class="px-4 py-2.5 font-medium">Backup console</td><td class="px-4 py-2.5">Failed jobs, unusual deletion or change volume</td><td class="px-4 py-2.5">Daily (IT Admin)</td></tr>
+                  <tr><td class="px-4 py-2.5 font-medium">Router &amp; firewall</td><td class="px-4 py-2.5">Unknown devices, admin logins, blocked traffic</td><td class="px-4 py-2.5">Weekly (IT Admin)</td></tr>
+                  <tr><td class="px-4 py-2.5 font-medium">Payment terminal &amp; physical</td><td class="px-4 py-2.5">Tampering, broken seals, locked cabinet, drives</td><td class="px-4 py-2.5">Daily opening/closing check</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="bg-slate-900 text-white rounded-2xl p-6 shadow-sm space-y-4">
+            <h3 class="font-bold text-teal-300">4.2 Staff Reporting Steps</h3>
+            <ol class="space-y-2.5 text-xs sm:text-sm text-slate-200 list-decimal pl-4">
+              <li><strong>Stop.</strong> Do not click further, delete, or fix it yourself.</li>
+              <li><strong>Disconnect</strong> network cable &amp; Wi-Fi if files change or ransom note appears. <em>Leave power ON.</em></li>
+              <li><strong>Call Marcus Bell</strong> at <span class="text-teal-300 font-semibold">(555) 010-0102</span> (or Priya Nair at <span class="text-teal-300 font-semibold">(555) 010-0103</span> after 5 min).</li>
+              <li>For unclicked phishing, use Gmail's <strong>Report phishing</strong> button.</li>
+              <li>Record time, device, what you saw, and what was clicked.</li>
+            </ol>
+            <div class="pt-3 border-t border-slate-700 grid grid-cols-2 gap-2 text-center text-[11px]">
+              <div class="bg-slate-800 rounded-lg p-2"><p class="text-teal-300 font-bold text-sm">100%</p><p class="text-slate-400">MFA &amp; EDR Target</p></div>
+              <div class="bg-slate-800 rounded-lg p-2"><p class="text-teal-300 font-bold text-sm">≤ 15 min</p><p class="text-slate-400">Report Time Target</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: INCIDENT RESPONSE PLAN -->
+      <section id="incident-response" class="scroll-mt-20 space-y-8">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-teal-600">NIST CSF 2.0 • Respond</span>
+          <h2 class="text-2xl font-bold text-slate-900 mt-1">5. Incident Response Plan (IRP)</h2>
+        </div>
+
+        <!-- Severity Table -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="px-6 py-4 border-b border-slate-100"><h3 class="font-bold text-slate-900">5.1 Incident Severity Classification (24/7 SLAs)</h3></div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs sm:text-sm">
+              <thead class="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+                <tr><th class="px-4 py-3">Severity</th><th class="px-4 py-3">Criteria &amp; Examples</th><th class="px-4 py-3">Acknowledge</th><th class="px-4 py-3">Contain</th><th class="px-4 py-3">Leadership Update</th></tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-slate-700">
+                <tr><td class="px-4 py-3"><span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Low</span></td><td class="px-4 py-3">No compromise: blocked malware, unclicked phishing</td><td class="px-4 py-3">4 bus. hrs</td><td class="px-4 py-3">1 bus. day</td><td class="px-4 py-3">Weekly summary</td></tr>
+                <tr><td class="px-4 py-3"><span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-100 text-sky-800">Medium</span></td><td class="px-4 py-3">1 user/device possibly affected, no PHI exposure</td><td class="px-4 py-3">1 hour</td><td class="px-4 py-3">4 hours</td><td class="px-4 py-3">Same day</td></tr>
+                <tr><td class="px-4 py-3"><span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">High</span></td><td class="px-4 py-3">Confirmed compromised account, possible PHI exposure</td><td class="px-4 py-3">15 minutes</td><td class="px-4 py-3">1 hour</td><td class="px-4 py-3">1 hr, then q4h</td></tr>
+                <tr><td class="px-4 py-3"><span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800">Critical</span></td><td class="px-4 py-3">Ransomware/encryption, confirmed PHI theft, clinic outage</td><td class="px-4 py-3 font-semibold text-rose-700">≤ 15 minutes</td><td class="px-4 py-3 font-semibold text-rose-700">≤ 30 minutes</td><td class="px-4 py-3">Immediate, then hourly</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Visual Escalation Call-Tree -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+          <h3 class="font-bold text-slate-900 mb-5 text-center">5.2 Escalation Call-Tree &amp; Emergency Contacts</h3>
+          <div class="flex flex-col items-center space-y-3 text-center text-xs sm:text-sm">
+            <div class="px-5 py-2.5 rounded-xl bg-slate-100 border border-slate-300 font-semibold text-slate-800">Staff Member Notices a Problem</div>
+            <div class="w-0.5 h-5 bg-slate-300"></div>
+            <div class="flex flex-col sm:flex-row items-center gap-3">
+              <div class="px-5 py-3 rounded-xl bg-teal-600 text-white shadow-sm">
+                <div class="font-bold">Marcus Bell — Incident Commander</div>
+                <div class="text-teal-100 text-xs">(555) 010-0102</div>
+              </div>
+              <span class="text-xs text-slate-500 font-medium">No answer in 5 min →</span>
+              <div class="px-5 py-3 rounded-xl bg-teal-50 border border-teal-200 text-teal-900">
+                <div class="font-bold">Jenna Cole — Deputy IC</div>
+                <div class="text-teal-700 text-xs">(555) 010-0104</div>
+              </div>
+            </div>
+            <div class="w-0.5 h-5 bg-slate-300"></div>
+            <div class="grid sm:grid-cols-2 gap-3 w-full max-w-2xl">
+              <div class="p-3 rounded-xl bg-slate-900 text-white">
+                <div class="font-bold">Priya Nair — Technical Lead</div>
+                <div class="text-slate-300 text-xs">(555) 010-0103 • Containment &amp; Recovery</div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-900 text-white">
+                <div class="font-bold">Dr. Anita Rao — Executive Lead</div>
+                <div class="text-slate-300 text-xs">(555) 010-0101 (Deputy: Dr. Samuel Ortiz)</div>
+              </div>
+            </div>
+            <div class="w-0.5 h-5 bg-slate-300"></div>
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 w-full max-w-4xl text-xs">
+              <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200"><strong>Nadia Shah</strong><br/>Counsel • (555) 010-0130</div>
+              <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200"><strong>Harborline Cyber</strong><br/>Insurer • (555) 010-0140</div>
+              <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200"><strong>CloudChart Support</strong><br/>EHR • (555) 010-0150</div>
+              <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200"><strong>MetroLink Business</strong><br/>ISP • (555) 010-0160</div>
+            </div>
+          </div>
+          <p class="mt-4 text-xs text-slate-500 text-center">Clinical Lead: Dr. Samuel Ortiz (555) 010-0105 • Billing &amp; Records: Laura Kim (555) 010-0106. Counsel verifies jurisdiction-specific reporting (e.g., HIPAA 60 days, CERT-In 6 hours).</p>
+        </div>
+
+        <!-- Playbooks Tabs -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="flex border-b border-slate-200 bg-slate-50">
+            <button data-pb="pbA" class="pb-tab flex-1 py-3.5 px-4 text-sm font-semibold text-rose-700 bg-white border-b-2 border-rose-600">Playbook A: Ransomware Attack</button>
+            <button data-pb="pbB" class="pb-tab flex-1 py-3.5 px-4 text-sm font-medium text-slate-600 hover:text-slate-900">Playbook B: Phishing / Compromised Email</button>
+          </div>
+          <div class="p-6 text-sm text-slate-700">
+            <div id="pbA" class="pb-panel space-y-3">
+              <div class="grid md:grid-cols-2 gap-4">
+                <label class="flex gap-2 p-2.5 rounded-lg border border-slate-100 hover:bg-slate-50 cursor-pointer"><input type="checkbox" class="mt-1 rounded text-rose-600" /><span><strong>Detect:</strong> Photograph screen/ransom note, call Marcus &amp; Priya, declare Critical.</span></label>
+                <label class="flex gap-2 p-2.5 rounded-lg border border-slate-100 hover:bg-slate-50 cursor-pointer"><input type="checkbox" class="mt-1 rounded text-rose-600" /><span><strong>Contain:</strong> Disconnect Wi-Fi/cable (keep power ON if possible), isolate in EDR, pause Drive sync.</span></label>
+                <label class="flex gap-2 p-2.5 rounded-lg border border-slate-100 hover:bg-slate-50 cursor-pointer"><input type="checkbox" class="mt-1 rounded text-rose-600" /><span><strong>Protect Backups:</strong> Confirm immutability, suspend sync/delete jobs, keep offline drives unplugged.</span></label>
+                <label class="flex gap-2 p-2.5 rounded-lg border border-slate-100 hover:bg-slate-50 cursor-pointer"><input type="checkbox" class="mt-1 rounded text-rose-600" /><span><strong>Out-of-Band Comms:</strong> Switch to phone calls/personal emergency group (no PHI).</span></label>
+                <label class="flex gap-2 p-2.5 rounded-lg border border-slate-100 hover:bg-slate-50 cursor-pointer"><input type="checkbox" class="mt-1 rounded text-rose-600" /><span><strong>Preserve Evidence:</strong> Export EDR, Workspace, EHR, router logs; do NOT pay ransom without legal/insurer advice.</span></label>
+                <label class="flex gap-2 p-2.5 rounded-lg border border-slate-100 hover:bg-slate-50 cursor-pointer"><input type="checkbox" class="mt-1 rounded text-rose-600" /><span><strong>Eradicate &amp; Recover:</strong> Wipe/rebuild from trusted media, restore clean backup, monitor 14 days, review in 10 bus. days.</span></label>
+              </div>
+            </div>
+            <div id="pbB" class="pb-panel hidden space-y-3">
+              <div class="grid md:grid-cols-2 gap-4">
+                <label class="flex gap-2 p-2.5 rounded-lg border border-slate-100 hover:bg-slate-50 cursor-pointer"><input type="checkbox" class="mt-1 rounded text-teal-600" /><span><strong>Triage:</strong> Preserve email &amp; headers; confirm if clicked, credentials entered, or MFA approved.</span></label>
+                <label class="flex gap-2 p-2.5 rounded-lg border border-slate-100 hover:bg-slate-50 cursor-pointer"><input type="checkbox" class="mt-1 rounded text-teal-600" /><span><strong>Secure Account:</strong> Suspend if active, reset passphrase, revoke all active sessions &amp; third-party app tokens.</span></label>
+                <label class="flex gap-2 p-2.5 rounded-lg border border-slate-100 hover:bg-slate-50 cursor-pointer"><input type="checkbox" class="mt-1 rounded text-teal-600" /><span><strong>Check MFA &amp; Rules:</strong> Remove unknown MFA methods, forwarding rules, hidden filters, and delegates.</span></label>
+                <label class="flex gap-2 p-2.5 rounded-lg border border-slate-100 hover:bg-slate-50 cursor-pointer"><input type="checkbox" class="mt-1 rounded text-teal-600" /><span><strong>Investigate:</strong> Review login locations, sent/deleted mail, Drive downloads; purge lure from other mailboxes.</span></label>
+                <label class="flex gap-2 p-2.5 rounded-lg border border-slate-100 hover:bg-slate-50 cursor-pointer"><input type="checkbox" class="mt-1 rounded text-teal-600" /><span><strong>Verify Payments:</strong> Confirm any recent bank/payment change via known phone number.</span></label>
+                <label class="flex gap-2 p-2.5 rounded-lg border border-slate-100 hover:bg-slate-50 cursor-pointer"><input type="checkbox" class="mt-1 rounded text-teal-600" /><span><strong>Notify &amp; Close:</strong> Warn staff, notify affected contacts/patients with counsel, monitor 14 days.</span></label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 6: BUSINESS CONTINUITY PLAN -->
+      <section id="business-continuity" class="scroll-mt-20 space-y-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-teal-600">NIST CSF 2.0 • Respond &amp; Recover</span>
+          <h2 class="text-2xl font-bold text-slate-900 mt-1">6. Business Continuity Plan (BCP)</h2>
+          <p class="text-sm text-slate-600 mt-1">Activated when any Critical system is expected to be unavailable for more than 30 minutes.</p>
+        </div>
+
+        <!-- BIA Table -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="px-6 py-4 border-b border-slate-100"><h3 class="font-bold text-slate-900">6.1 Business Impact Analysis (BIA)</h3></div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs sm:text-sm">
+              <thead class="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+                <tr><th class="px-4 py-3">Area</th><th class="px-4 py-3">Down 1 Hour</th><th class="px-4 py-3">Down 24 Hours</th><th class="px-4 py-3">Down 72 Hours</th></tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-slate-700">
+                <tr><td class="px-4 py-2.5 font-medium">Patient care</td><td class="px-4 py-2.5">Delays; histories unavailable</td><td class="px-4 py-2.5">Elective work postponed</td><td class="px-4 py-2.5">Major cancellations; urgent referrals</td></tr>
+                <tr><td class="px-4 py-2.5 font-medium">Scheduling &amp; calls</td><td class="px-4 py-2.5">Manual check-in</td><td class="px-4 py-2.5">Missed/double bookings</td><td class="px-4 py-2.5">Large rescheduling &amp; patient loss</td></tr>
+                <tr><td class="px-4 py-2.5 font-medium">Billing &amp; payments</td><td class="px-4 py-2.5">Short queue</td><td class="px-4 py-2.5">Claims delayed</td><td class="px-4 py-2.5">Cash-flow strain &amp; backlog</td></tr>
+                <tr><td class="px-4 py-2.5 font-medium">Legal &amp; reputation</td><td class="px-4 py-2.5">Low if no exposure</td><td class="px-4 py-2.5">Complaints; notice check</td><td class="px-4 py-2.5">Serious trust &amp; regulatory impact</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- RTO / RPO Table -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="px-6 py-4 border-b border-slate-100"><h3 class="font-bold text-slate-900">6.2 Critical Systems &amp; Recovery Targets (MTD / RTO / RPO)</h3></div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs sm:text-sm">
+              <thead class="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+                <tr><th class="px-4 py-3">System</th><th class="px-4 py-3">Priority</th><th class="px-4 py-3">MTD</th><th class="px-4 py-3">RTO</th><th class="px-4 py-3">RPO</th></tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-slate-700">
+                <tr><td class="px-4 py-2.5 font-medium">Internet, network &amp; phones</td><td class="px-4 py-2.5 font-bold text-rose-600">P1</td><td class="px-4 py-2.5">4 hrs</td><td class="px-4 py-2.5">1 hr (hotspot)</td><td class="px-4 py-2.5">N/A</td></tr>
+                <tr><td class="px-4 py-2.5 font-medium">Identity &amp; admin accounts</td><td class="px-4 py-2.5 font-bold text-rose-600">P1</td><td class="px-4 py-2.5">4 hrs</td><td class="px-4 py-2.5">2 hrs</td><td class="px-4 py-2.5">24 hrs</td></tr>
+                <tr><td class="px-4 py-2.5 font-medium">EHR &amp; appointments</td><td class="px-4 py-2.5 font-bold text-rose-600">P1</td><td class="px-4 py-2.5">8 hrs</td><td class="px-4 py-2.5">4 hrs</td><td class="px-4 py-2.5">1 hr</td></tr>
+                <tr><td class="px-4 py-2.5 font-medium">Digital X-ray &amp; imaging</td><td class="px-4 py-2.5 font-bold text-amber-600">P2</td><td class="px-4 py-2.5">24 hrs</td><td class="px-4 py-2.5">8 hrs</td><td class="px-4 py-2.5">4 hrs</td></tr>
+                <tr><td class="px-4 py-2.5 font-medium">Minimum laptops (2 desk + 4 clinical)</td><td class="px-4 py-2.5 font-bold text-amber-600">P2</td><td class="px-4 py-2.5">24 hrs</td><td class="px-4 py-2.5">8 hrs</td><td class="px-4 py-2.5">24 hrs</td></tr>
+                <tr><td class="px-4 py-2.5 font-medium">Google Workspace</td><td class="px-4 py-2.5 font-bold text-amber-600">P2</td><td class="px-4 py-2.5">24 hrs</td><td class="px-4 py-2.5">8 hrs</td><td class="px-4 py-2.5">24 hrs</td></tr>
+                <tr><td class="px-4 py-2.5 font-medium">Payment terminal / Billing</td><td class="px-4 py-2.5 font-bold text-sky-600">P3</td><td class="px-4 py-2.5">24–72 hrs</td><td class="px-4 py-2.5">8–24 hrs</td><td class="px-4 py-2.5">4 hrs / Processor</td></tr>
+                <tr><td class="px-4 py-2.5 font-medium">Payroll &amp; HR</td><td class="px-4 py-2.5 font-bold text-slate-500">P4</td><td class="px-4 py-2.5">5 days</td><td class="px-4 py-2.5">72 hrs</td><td class="px-4 py-2.5">24 hrs</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Manual Workarounds + Patient Notice -->
+        <div class="grid md:grid-cols-3 gap-4 text-xs sm:text-sm">
+          <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+            <h4 class="font-bold text-slate-900 mb-2">Front Desk Workaround</h4>
+            <p class="text-slate-600">Use 3-day printed schedule, paper log, forward main phone to clinic mobile, verify 2 patient identifiers. Use hotspot only on clean devices.</p>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+            <h4 class="font-bold text-slate-900 mb-2">Clinicians Workaround</h4>
+            <p class="text-slate-600">Confirm allergies/meds directly with patient. Chart on numbered paper forms with time &amp; signature. Defer unsafe elective work.</p>
+          </div>
+          <div class="bg-teal-50 rounded-xl border border-teal-200 p-5 shadow-sm">
+            <h4 class="font-bold text-teal-900 mb-2">Approved Patient Notice</h4>
+            <p class="text-teal-800 italic">“BrightCare Dental Studio is experiencing a system disruption. We may need to confirm your details or adjust your appointment. For urgent dental concerns, please call us.”</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 7: DISASTER RECOVERY PLAN -->
+      <section id="disaster-recovery" class="scroll-mt-20 space-y-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-teal-600">NIST CSF 2.0 • Recover</span>
+          <h2 class="text-2xl font-bold text-slate-900 mt-1">7. Disaster Recovery Plan (DRP)</h2>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="px-6 py-4 border-b border-slate-100"><h3 class="font-bold text-slate-900">7.1 Backup Strategy (3-2-1 Rule)</h3></div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs sm:text-sm">
+              <thead class="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+                <tr><th class="px-4 py-3">Data</th><th class="px-4 py-3">Frequency</th><th class="px-4 py-3">Retention</th><th class="px-4 py-3">Storage</th><th class="px-4 py-3">Test</th></tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-slate-700">
+                <tr><td class="px-4 py-2.5 font-medium">EHR database (vendor)</td><td class="px-4 py-2.5">Hourly</td><td class="px-4 py-2.5">30 days min</td><td class="px-4 py-2.5">Separate region</td><td class="px-4 py-2.5">Quarterly</td></tr>
+                <tr><td class="px-4 py-2.5 font-medium">EHR independent export</td><td class="px-4 py-2.5">Nightly</td><td class="px-4 py-2.5">90 days</td><td class="px-4 py-2.5">Immutable cloud</td><td class="px-4 py-2.5">Monthly</td></tr>
+                <tr><td class="px-4 py-2.5 font-medium">Gmail, Drive &amp; calendars</td><td class="px-4 py-2.5">Daily</td><td class="px-4 py-2.5">1 year</td><td class="px-4 py-2.5">Immutable cloud</td><td class="px-4 py-2.5">Monthly</td></tr>
+                <tr><td class="px-4 py-2.5 font-medium">X-rays &amp; imaging</td><td class="px-4 py-2.5">Every 4 hrs</td><td class="px-4 py-2.5">Legal period</td><td class="px-4 py-2.5">Cloud + separate</td><td class="px-4 py-2.5">Monthly</td></tr>
+                <tr><td class="px-4 py-2.5 font-medium">Offline drives (2 alternating)</td><td class="px-4 py-2.5">Weekly</td><td class="px-4 py-2.5">8 weeks</td><td class="px-4 py-2.5">Safe &amp; off-site</td><td class="px-4 py-2.5">Monthly</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-6">
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-3">
+            <h3 class="font-bold text-slate-900">7.2 Priority 1–4 Restoration Order</h3>
+            <div class="space-y-2.5 text-sm">
+              <div class="flex gap-3 p-3 rounded-xl bg-rose-50 border border-rose-100"><span class="font-extrabold text-rose-700">P1</span><div><strong>Foundation &amp; EHR:</strong> Secure admin accounts, restore firewall/clean staff Wi-Fi, verify &amp; restore EHR.</div></div>
+              <div class="flex gap-3 p-3 rounded-xl bg-amber-50 border border-amber-100"><span class="font-extrabold text-amber-700">P2</span><div><strong>Clinical Ops:</strong> Rebuild min. 2 desk + 4 clinical laptops, restore imaging &amp; Google Workspace.</div></div>
+              <div class="flex gap-3 p-3 rounded-xl bg-sky-50 border border-sky-100"><span class="font-extrabold text-sky-700">P3</span><div><strong>Revenue:</strong> Verify payment terminal, restore billing/claims, reconcile paper records.</div></div>
+              <div class="flex gap-3 p-3 rounded-xl bg-slate-100 border border-slate-200"><span class="font-extrabold text-slate-700">P4</span><div><strong>Admin:</strong> Restore payroll/HR and rebuild remaining laptops &amp; tablets.</div></div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+            <h3 class="font-bold text-slate-900 mb-3">Gate Before Reconnecting Any Device</h3>
+            <div class="space-y-2 text-sm text-slate-700">
+              <label class="flex items-center gap-2.5 p-2 rounded-lg hover:bg-slate-50 cursor-pointer"><input type="checkbox" class="rounded text-teal-600" /> Full EDR malware scan is clean.</label>
+              <label class="flex items-center gap-2.5 p-2 rounded-lg hover:bg-slate-50 cursor-pointer"><input type="checkbox" class="rounded text-teal-600" /> OS updates, BitLocker encryption &amp; security verified.</label>
+              <label class="flex items-center gap-2.5 p-2 rounded-lg hover:bg-slate-50 cursor-pointer"><input type="checkbox" class="rounded text-teal-600" /> Passwords, MFA &amp; session tokens renewed.</label>
+              <label class="flex items-center gap-2.5 p-2 rounded-lg hover:bg-slate-50 cursor-pointer"><input type="checkbox" class="rounded text-teal-600" /> Business user confirms data is complete &amp; accurate.</label>
+              <label class="flex items-center gap-2.5 p-2 rounded-lg hover:bg-slate-50 cursor-pointer"><input type="checkbox" class="rounded text-teal-600" /> Technical Lead signs off &amp; monitoring is active.</label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 8: TABLETOP EXERCISE -->
+      <section id="tabletop-exercise" class="scroll-mt-20 space-y-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-teal-600">Simulation • 8 March 2027</span>
+          <h2 class="text-2xl font-bold text-slate-900 mt-1">8. Tabletop Exercise: Simulated Ransomware Attack</h2>
+          <p class="text-sm text-slate-600 mt-1">Monday 9:15 AM — Front-desk opens a fake dental supplier invoice PDF and runs a fake viewer, triggering encryption alerts on LT-01 and LT-13.</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div class="bg-teal-600 text-white rounded-xl p-4 shadow-sm flex items-center justify-between">
+            <div><p class="text-xs text-teal-100">Simulated Isolation Speed</p><p class="text-2xl font-extrabold">4 minutes</p></div>
+            <span class="text-xs bg-white/20 px-2.5 py-1 rounded-full">Target: ≤ 30 min</span>
+          </div>
+          <div class="bg-slate-900 text-white rounded-xl p-4 shadow-sm flex items-center justify-between">
+            <div><p class="text-xs text-slate-300">Simulated EHR Return</p><p class="text-2xl font-extrabold">2.5 hours</p></div>
+            <span class="text-xs bg-teal-500/30 text-teal-200 px-2.5 py-1 rounded-full">Target: ≤ 4 hrs</span>
+          </div>
+        </div>
+
+        <!-- Timeline -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5 relative">
+          <div class="border-l-2 border-teal-500 pl-5 space-y-5 text-sm">
+            <div>
+              <span class="text-xs font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded">Minute 0–15 (9:15–9:30 AM)</span>
+              <p class="text-slate-700 mt-1">Employee notices weird extensions at 9:17, stops, calls Marcus. LT-01 &amp; LT-13 disconnected (left ON) at 9:19. Priya isolates in EDR &amp; pauses Drive sync at 9:24. Ransom note found at 9:28 → escalated to <strong>Critical</strong>.</p>
+            </div>
+            <div>
+              <span class="text-xs font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded">Minute 15–60 (9:30–10:15 AM)</span>
+              <p class="text-slate-700 mt-1">Accounts disabled, immutable backups verified, BCP paper downtime activated, counsel &amp; insurer notified.</p>
+              <div class="mt-2 p-3 rounded-lg bg-amber-50 border border-amber-200 text-xs text-amber-900"><strong>Facilitator Inject (9:50):</strong> Fake “EHR support” calls asking for an MFA code → <em>Refuse, hang up, call known vendor number.</em></div>
+            </div>
+            <div>
+              <span class="text-xs font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded">Hour 1–4 (10:15 AM–1:15 PM)</span>
+              <p class="text-slate-700 mt-1">Logs collected, 2 unopened copies purged from other mailboxes, domain blocked. Clean EHR access resumes at 11:45 AM.</p>
+              <div class="mt-2 p-3 rounded-lg bg-amber-50 border border-amber-200 text-xs text-amber-900"><strong>Facilitator Inject (11:00):</strong> Note claims data theft → <em>Treat as unproven, preserve note, review transfer logs with forensics.</em></div>
+            </div>
+            <div>
+              <span class="text-xs font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded">Day 2 &amp; Week 2</span>
+              <p class="text-slate-700 mt-1">LT-01 &amp; LT-13 wiped/rebuilt, clean files restored, paper charts reconciled. Post-incident review yields 4 concrete action items below.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lessons Learned Table -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="px-6 py-4 border-b border-slate-100"><h3 class="font-bold text-slate-900">Lessons Learned &amp; Action Items</h3></div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs sm:text-sm">
+              <thead class="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+                <tr><th class="px-4 py-3">#</th><th class="px-4 py-3">Lesson</th><th class="px-4 py-3">Action</th><th class="px-4 py-3">Owner</th><th class="px-4 py-3">Due</th></tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-slate-700">
+                <tr><td class="px-4 py-2.5 font-bold">1</td><td class="px-4 py-2.5">Untrusted programs could run</td><td class="px-4 py-2.5">Remove local admin rights &amp; block unapproved apps</td><td class="px-4 py-2.5">Priya Nair</td><td class="px-4 py-2.5">9 Apr 2027</td></tr>
+                <tr><td class="px-4 py-2.5 font-bold">2</td><td class="px-4 py-2.5">Invoice lure looked normal</td><td class="px-4 py-2.5">Invoice-fraud training, external banners &amp; filtering</td><td class="px-4 py-2.5">Marcus Bell</td><td class="px-4 py-2.5">30 Apr 2027</td></tr>
+                <tr><td class="px-4 py-2.5 font-bold">3</td><td class="px-4 py-2.5">Sync isolation relied on 1 person</td><td class="px-4 py-2.5">Create 1-page isolation card &amp; train deputy</td><td class="px-4 py-2.5">Priya Nair</td><td class="px-4 py-2.5">2 Apr 2027</td></tr>
+                <tr><td class="px-4 py-2.5 font-bold">4</td><td class="px-4 py-2.5">Contact list was outdated</td><td class="px-4 py-2.5">Verify &amp; reprint quarterly and on staff changes</td><td class="px-4 py-2.5">Jenna Cole</td><td class="px-4 py-2.5">26 Mar 2027</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 9: REFERENCES & PRINTABLE APPENDIX -->
+      <section id="references-appendix" class="scroll-mt-20 space-y-8 pb-12">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-teal-600">Standards &amp; Quick Reference</span>
+          <h2 class="text-2xl font-bold text-slate-900 mt-1">9. References &amp; Printable Appendix</h2>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+          <h3 class="font-bold text-slate-900 mb-3">9.1 Standards Referenced</h3>
+          <ul class="space-y-1.5 text-sm text-slate-700 list-disc pl-5">
+            <li><strong>NIST (2024):</strong> Cybersecurity Framework (CSF) 2.0, CSWP 29</li>
+            <li><strong>NIST (2024):</strong> CSF 2.0 Small Business Quick-Start Guide, SP 1300</li>
+            <li><strong>NIST (2025):</strong> Incident Response Recommendations for Cybersecurity Risk Management, SP 800-61 Rev. 3</li>
+            <li><strong>NIST (2010):</strong> Contingency Planning Guide for Federal Information Systems, SP 800-34 Rev. 1</li>
+            <li><strong>NIST (2025):</strong> Digital Identity Guidelines: Authentication &amp; Authenticator Management, SP 800-63B-4</li>
+            <li><strong>CISA &amp; partners:</strong> #StopRansomware Guide</li>
+          </ul>
+        </div>
+
+        <!-- Printable Employee Checklist -->
+        <div id="printable-checklist" class="bg-white rounded-2xl border-2 border-slate-900 p-6 sm:p-8 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200">
+            <div>
+              <h3 class="text-xl font-extrabold text-slate-900">Employee Quick-Reference Security Checklist</h3>
+              <p class="text-xs text-slate-500">BrightCare Dental Studio — Keep this sheet posted at your workstation</p>
+            </div>
+            <button onclick="window.print()" class="no-print inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-slate-900 hover:bg-teal-700 text-white text-xs font-semibold transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z"/></svg>
+              Print Checklist
+            </button>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-6 mt-5 text-sm">
+            <div>
+              <h4 class="font-bold text-emerald-700 mb-2">DO</h4>
+              <ul class="space-y-1.5 text-slate-700 list-disc pl-5 text-xs sm:text-sm">
+                <li>Use a long, unique passphrase and MFA</li>
+                <li>Lock your screen every time you step away</li>
+                <li>Check sender &amp; link before opening attachments</li>
+                <li>Verify payment changes using a known phone number</li>
+                <li>Open only charts you need for work</li>
+                <li>Report mistakes immediately</li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="font-bold text-rose-700 mb-2">DON'T</h4>
+              <ul class="space-y-1.5 text-slate-700 list-disc pl-5 text-xs sm:text-sm">
+                <li>Share passwords or MFA codes</li>
+                <li>Approve a login prompt you did not start</li>
+                <li>Open unexpected invoices or run downloads</li>
+                <li>Use personal email, USB drives, or AI tools for PHI</li>
+                <li>Look up friends, family, or colleagues' charts</li>
+                <li>Delete evidence or try to fix it alone</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="mt-6 p-4 rounded-xl bg-rose-50 border border-rose-200 text-xs sm:text-sm text-rose-900">
+            <h4 class="font-bold mb-1.5">If You Clicked a Bad Link or Opened a Bad File:</h4>
+            <ol class="list-decimal pl-5 space-y-1">
+              <li>Stop. Close nothing else and enter no information.</li>
+              <li>Disconnect the network cable &amp; turn off Wi-Fi. <strong>Leave the device powered ON.</strong></li>
+              <li>Call <strong>Marcus Bell: (555) 010-0102</strong>. No answer in 5 min? Call <strong>Priya Nair: (555) 010-0103</strong>.</li>
+              <li>Do not forward the email — keep it for the response team. An honest report protects patients and will not be punished.</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Interactive JavaScript -->
+  <script>
+    // Mobile sidebar drawer
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('mobile-overlay');
+    const openBtn = document.getElementById('mobile-menu-btn');
+    const closeBtn = document.getElementById('close-menu-btn');
+
+    function toggleDrawer(show) {
+      sidebar.classList.toggle('-translate-x-full', !show);
+      overlay.classList.toggle('hidden', !show);
+    }
+    openBtn?.addEventListener('click', () => toggleDrawer(true));
+    closeBtn?.addEventListener('click', () => toggleDrawer(false));
+    overlay?.addEventListener('click', () => toggleDrawer(false));
+
+    // Reading progress bar & scroll-spy nav highlight
+    const progressBar = document.getElementById('progress-bar');
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sections = document.querySelectorAll('main section[id]');
+
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+      progressBar.style.width = pct + '%';
+
+      let current = sections[0]?.id;
+      sections.forEach(sec => {
+        if (scrollTop >= sec.offsetTop - 120) current = sec.id;
+      });
+      navLinks.forEach(link => {
+        link.classList.toggle('nav-active', link.getAttribute('href') === '#' + current);
+      });
+    });
+
+    navLinks.forEach(link => link.addEventListener('click', () => toggleDrawer(false)));
+
+    // 90-day priority checklist counter
+    const cbs = document.querySelectorAll('.priority-cb');
+    const progressBadge = document.getElementById('priority-progress');
+    cbs.forEach(cb => cb.addEventListener('change', () => {
+      const done = document.querySelectorAll('.priority-cb:checked').length;
+      progressBadge.textContent = `${done} / ${cbs.length} done`;
+    }));
+
+    // Asset table filter buttons
+    document.querySelectorAll('.asset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.asset-btn').forEach(b => {
+          b.className = 'asset-btn px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200';
+        });
+        btn.className = 'asset-btn px-3 py-1 rounded-full text-xs font-semibold bg-slate-900 text-white';
+        const filter = btn.dataset.filter;
+        document.querySelectorAll('#asset-table tbody tr').forEach(row => {
+          row.style.display = (filter === 'all' || row.dataset.level === filter) ? '' : 'none';
+        });
+      });
+    });
+
+    // Risk register filter buttons
+    document.querySelectorAll('.risk-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.risk-btn').forEach(b => {
+          b.className = 'risk-btn px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200';
+        });
+        btn.className = 'risk-btn px-3 py-1 rounded-full text-xs font-semibold bg-slate-900 text-white';
+        const filter = btn.dataset.filter;
+        document.querySelectorAll('#risk-table tbody tr').forEach(row => {
+          row.style.display = (filter === 'all' || row.dataset.level === filter) ? '' : 'none';
+        });
+      });
+    });
+
+    // Policy Suite tabs
+    document.querySelectorAll('.policy-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.policy-tab').forEach(t => {
+          t.className = 'policy-tab px-5 py-3.5 text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900';
+        });
+        tab.className = 'policy-tab px-5 py-3.5 text-xs sm:text-sm font-semibold text-teal-700 bg-white border-b-2 border-teal-600';
+        document.querySelectorAll('.policy-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById(tab.dataset.tab).classList.remove('hidden');
+      });
+    });
+
+    // Incident Response Playbook tabs
+    document.querySelectorAll('.pb-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.pb-tab').forEach(t => {
+          t.className = 'pb-tab flex-1 py-3.5 px-4 text-sm font-medium text-slate-600 hover:text-slate-900';
+        });
+        const activeColor = tab.dataset.pb === 'pbA' ? 'text-rose-700 border-rose-600' : 'text-teal-700 border-teal-600';
+        tab.className = `pb-tab flex-1 py-3.5 px-4 text-sm font-semibold bg-white border-b-2 ${activeColor}`;
+        document.querySelectorAll('.pb-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById(tab.dataset.pb).classList.remove('hidden');
+      });
+    });
+
+    // Global Quick Search (filters Asset & Risk rows)
+    const searchInput = document.getElementById('global-search');
+    searchInput?.addEventListener('input', () => {
+      const q = searchInput.value.trim().toLowerCase();
+      document.querySelectorAll('.searchable-row').forEach(row => {
+        row.style.display = row.textContent.toLowerCase().includes(q) ? '' : 'none';
+      });
+    });
+  </script>
+</body>
+</html>
